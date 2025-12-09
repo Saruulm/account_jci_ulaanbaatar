@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Bank Account</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, Arial, sans-serif;
+      background: radial-gradient(circle at top, #eef3ff, #fafafb);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 92%;
+      max-width: 420px;
+      background: #fff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.05);
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1e1e1e;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #606060;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #eaf2ff;
+      color: #007aff;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: #7e7e7e;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .acc {
+      font-size: clamp(22px, 7vw, 36px);
+      font-weight: 700;
+      color: #111;
+      letter-spacing: 0.045em;
+      margin-bottom: 14px;
+    }
+
+    .details {
+      width: 100%;
+      margin: 18px 0 28px;
+      background: #f8f8f9;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed #dcdcdc;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .row:last-child {
+      margin-bottom: 0;
+    }
+
+    .details span:first-child {
+      color: #6c6c6c;
+    }
+
+    .details span:last-child {
+      font-weight: 600;
+      color: #111;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      background: #007aff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0px 6px 16px rgba(0, 122, 255, 0.28);
+      transition: 0.15s;
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0px 4px 12px rgba(0, 122, 255, 0.22);
+    }
+
+    #msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #19a54b;
+      min-height: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="title">Шилжүүлэх дансны мэдээлэл</div>
+
+    <div class="badge">🏦 Голомт банк</div>
+
+    <div class="label">Дансны дугаар</div>
+    <div class="acc" id="acc">590015001105028070</div>
+
+    <div class="details">
+      <div class="row">
+        <span>Оролцооны хураамж</span>
+        <span>₮399,000</span>
+      </div>
+      <div class="row">
+        <span>Гишүүнчлэлийн татвар</span>
+        <span>₮1,825,000</span>
+      </div>
+    </div>
+
+    <button onclick="copyAcc()">📋 Дансны дугаар хуулах </button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    function copyAcc() {
+      const text = document.getElementById('acc').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('msg').innerText = '✔ Copied!';
+      });
+    }
+  </script>
+</body>
+</html>
